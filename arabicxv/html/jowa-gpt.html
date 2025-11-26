@@ -1,165 +1,381 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نموذج جووا</title>
+    <title>Jowa Model</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f2f2f2;
-            color: #333;
+        :root {
+            --primary-color: #4a5568;
+            --secondary-color: #718096;
+            --accent-color: #2d3748;
+            --background-color: #f7fafc;
+            --card-color: #ffffff;
+            --text-color: #2d3748;
+            --light-gray: #e2e8f0;
+        }
+
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
-        header {
-            background-color: #000000;
-            color: white;
-            text-align: center;
-            padding: 2rem 1rem;
-        }
-        main {
-            max-width: 800px;
-            margin: 2rem auto;
-            padding: 1rem 2rem;
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        h1, h2 {
-            color: #000000;
-        }
-        p, ul {
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
             line-height: 1.6;
-            margin-bottom: 1rem;
+            transition: all 0.3s ease;
         }
-        ul {
-            padding-left: 20px;
-        }
-        a {
-            color: #000000;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        button {
-            padding: 0.5rem 1rem;
-            margin-bottom: 1rem;
-            cursor: pointer;
-            background-color: #000000;
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
             color: white;
-            border: none;
-            border-radius: 5px;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .lang-toggle {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: var(--accent-color);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-gray);
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.7rem;
+            position: relative;
+        }
+
+        li:before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            border-bottom: 1px dotted var(--primary-color);
+        }
+
+        a:hover {
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--accent-color);
+        }
+
+        .version-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .version {
+            flex: 1;
+            min-width: 250px;
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .creator-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .creator-avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            border: 3px solid var(--primary-color);
+        }
+
         footer {
             text-align: center;
-            padding: 1rem;
-            background-color: #ddd;
-            margin-top: 2rem;
+            padding: 2rem;
+            background-color: var(--light-gray);
+            margin-top: 3rem;
+            color: var(--secondary-color);
+        }
+
+        /* RTL styles for Arabic */
+        body[dir="rtl"] {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body[dir="rtl"] .lang-toggle {
+            right: auto;
+            left: 1.5rem;
+        }
+
+        body[dir="rtl"] ul {
+            padding-left: 0;
+            padding-right: 1.5rem;
+        }
+
+        body[dir="rtl"] li:before {
+            margin-left: 0;
+            margin-right: -1em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .lang-toggle {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-top: 1rem;
+            }
+            
+            .version-card {
+                flex-direction: column;
+            }
+            
+            .creator-info {
+                flex-direction: column;
+                text-align: center;
+            }
         }
     </style>
 </head>
 <body>
     <header>
-        <h1 id="title">نموذج جووا</h1>
-        <button id="langBtn">تغيير اللغة</button>
+        <div class="header-content">
+            <h1 id="title">Jowa Model</h1>
+            <p class="subtitle" id="subtitle">Advanced AI for natural language processing</p>
+            <div class="lang-toggle">
+                <button class="lang-btn" id="langBtn">
+                    <span id="langText">العربية</span>
+                    <span id="langIcon">🌐</span>
+                </button>
+            </div>
+        </div>
     </header>
 
     <main>
-        <h2 id="whatTitle">ما هو نموذج جووا؟</h2>
-        <p id="whatDesc">
-            نموذج جووا هو نموذج ذكاء اصطناعي متقدم مصمم لتحليل ومعالجة البيانات بشكل فعال، ويوفر إمكانيات متقدمة في التعلم الآلي وفهم النصوص.
-        </p>
+        <section class="card">
+            <h2 id="whatTitle">What is Jowa Model?</h2>
+            <p id="whatDesc">
+                Jowa is an advanced AI model designed to efficiently analyze and process data, providing advanced machine learning and text understanding capabilities. It excels in natural language processing with a focus on Arabic language support.
+            </p>
+        </section>
 
-        <h2 id="featuresTitle">مميزات نموذج جووا</h2>
-        <ul id="featuresList">
-            <li>معالجة النصوص باللغة العربية بشكل طبيعي.</li>
-            <li>إمكانية التعلم من البيانات الجديدة باستمرار.</li>
-            <li>تقديم إجابات دقيقة وسريعة على الاستفسارات.</li>
-            <li>تصميم مناسب للتكامل مع التطبيقات والمواقع المختلفة.</li>
-        </ul>
+        <section class="card">
+            <h2 id="featuresTitle">Jowa Model Features</h2>
+            <ul id="featuresList">
+                <li>Natural processing of Arabic text with high accuracy</li>
+                <li>Continuous learning from new data and user interactions</li>
+                <li>Fast and precise responses to complex queries</li>
+                <li>Easy integration with various applications and websites</li>
+                <li>Multi-language support with focus on Arabic language nuances</li>
+            </ul>
+        </section>
 
-        <h2 id="versionsTitle">إصدارات نموذج جووا</h2>
-        <p id="ver1">
-            <strong>JowaMiniGPT1:</strong> النسخة الأولى من نموذج جووا، وهي مغلقة المصدر وبسيطة جدًا في الفهم، مخصصة للمهام البسيطة والتجريبية.
-        </p>
-        <p id="ver2">
-            <strong>Jowa-GPT2:</strong> النسخة الثانية، وهي محسّنة بشكل كبير مقارنة بالنسخة الأولى، تقدم أداء أفضل وقدرة أكبر على فهم النصوص والردود المعقدة.
-        </p>
+        <section class="card">
+            <h2 id="versionsTitle">Jowa Model Versions</h2>
+            <div class="version-card">
+                <div class="version">
+                    <h3>JowaMiniGPT1</h3>
+                    <p id="ver1">The first version of Jowa, closed-source and simple in understanding, designed for basic and experimental tasks. Serves as a foundation for more advanced versions.</p>
+                </div>
+                <div class="version">
+                    <h3>Jowa-GPT2</h3>
+                    <p id="ver2">The second version, significantly improved with better performance and deeper text understanding. Features enhanced response accuracy and more complex reasoning capabilities.</p>
+                </div>
+            </div>
+        </section>
 
-        <h2 id="creatorTitle">الصانع</h2>
-        <p id="creatorDesc">
-            الصانع: أحمد_XV<br>
-            عمر الصانع: 12 سنة
-        </p>
+        <section class="card">
+            <h2 id="creatorTitle">Creator</h2>
+            <div class="creator-info">
+                <div class="creator-avatar">AX</div>
+                <div>
+                    <p id="creatorDesc">
+                        <strong>Creator:</strong> Ahmed_XV<br>
+                        <strong>Focus:</strong> AI development and natural language processing
+                    </p>
+                </div>
+            </div>
+        </section>
 
-        <h2 id="usageTitle">كيفية استخدام نموذج جووا</h2>
-        <p id="usageDesc">
-            يمكن استخدام نموذج جووا في تطبيقات الدردشة، البحث الذكي، تحليل النصوص، وتطوير أنظمة مساعدة تعتمد على الذكاء الاصطناعي.
-        </p>
+        <section class="card">
+            <h2 id="usageTitle">How to Use Jowa Model</h2>
+            <p id="usageDesc">
+                Jowa can be integrated into various applications including chat systems, smart search engines, text analysis tools, and AI-based assistant systems. It provides APIs for easy implementation and customization according to specific needs.
+            </p>
+        </section>
 
-        <h2 id="linkTitle">رابط صفحة جووا الرئيسية</h2>
-        <p>
-            <a href="https://ahmedxv-v12.github.io/jowa-gpt/index.html" target="_blank" id="mainLink">اضغط هنا للدخول إلى صفحة جووا الرئيسية</a>
-        </p>
+        <section class="card">
+            <h2 id="linkTitle">Jowa Main Page</h2>
+            <p>
+                <a href="https://ahmedxv-v12.github.io/jowa-gpt/index.html" target="_blank" id="mainLink">Click here to access the Jowa main page</a>
+            </p>
+        </section>
     </main>
 
     <footer>
-        © 2025 نموذج جووا
+        <p>© 2025 Jowa Model - Advanced AI Solutions</p>
     </footer>
 
     <script>
         const langBtn = document.getElementById('langBtn');
-        let isArabic = true;
-
-        const arabicTexts = {
-            title: 'نموذج جووا',
-            whatTitle: 'ما هو نموذج جووا؟',
-            whatDesc: 'نموذج جووا هو نموذج ذكاء اصطناعي متقدم مصمم لتحليل ومعالجة البيانات بشكل فعال، ويوفر إمكانيات متقدمة في التعلم الآلي وفهم النصوص.',
-            featuresTitle: 'مميزات نموذج جووا',
-            featuresList: [
-                'معالجة النصوص باللغة العربية بشكل طبيعي.',
-                'إمكانية التعلم من البيانات الجديدة باستمرار.',
-                'تقديم إجابات دقيقة وسريعة على الاستفسارات.',
-                'تصميم مناسب للتكامل مع التطبيقات والمواقع المختلفة.'
-            ],
-            versionsTitle: 'إصدارات نموذج جووا',
-            ver1: 'JowaMiniGPT1: النسخة الأولى من نموذج جووا، وهي مغلقة المصدر وبسيطة جدًا في الفهم، مخصصة للمهام البسيطة والتجريبية.',
-            ver2: 'Jowa-GPT2: النسخة الثانية، وهي محسّنة بشكل كبير مقارنة بالنسخة الأولى، تقدم أداء أفضل وقدرة أكبر على فهم النصوص والردود المعقدة.',
-            creatorTitle: 'الصانع',
-            creatorDesc: 'الصانع: أحمد_XV\nعمر الصانع: 12 سنة',
-            usageTitle: 'كيفية استخدام نموذج جووا',
-            usageDesc: 'يمكن استخدام نموذج جووا في تطبيقات الدردشة، البحث الذكي، تحليل النصوص، وتطوير أنظمة مساعدة تعتمد على الذكاء الاصطناعي.',
-            mainLink: 'اضغط هنا للدخول إلى صفحة جووا الرئيسية'
-        };
+        const langText = document.getElementById('langText');
+        const langIcon = document.getElementById('langIcon');
+        let isEnglish = true;
 
         const englishTexts = {
             title: 'Jowa Model',
+            subtitle: 'Advanced AI for natural language processing',
             whatTitle: 'What is Jowa Model?',
-            whatDesc: 'Jowa is an advanced AI model designed to efficiently analyze and process data, providing advanced machine learning and text understanding capabilities.',
+            whatDesc: 'Jowa is an advanced AI model designed to efficiently analyze and process data, providing advanced machine learning and text understanding capabilities. It excels in natural language processing with a focus on Arabic language support.',
             featuresTitle: 'Jowa Model Features',
             featuresList: [
-                'Natural processing of Arabic text.',
-                'Ability to learn from new data continuously.',
-                'Provide accurate and fast responses.',
-                'Designed for easy integration with applications and websites.'
+                'Natural processing of Arabic text with high accuracy',
+                'Continuous learning from new data and user interactions',
+                'Fast and precise responses to complex queries',
+                'Easy integration with various applications and websites',
+                'Multi-language support with focus on Arabic language nuances'
             ],
             versionsTitle: 'Jowa Model Versions',
-            ver1: 'JowaMiniGPT1: The first version of Jowa, closed-source and very simple in understanding, designed for basic and experimental tasks.',
-            ver2: 'Jowa-GPT2: The second version, significantly improved compared to the first version, offering better performance and deeper text understanding.',
+            ver1: 'The first version of Jowa, closed-source and simple in understanding, designed for basic and experimental tasks. Serves as a foundation for more advanced versions.',
+            ver2: 'The second version, significantly improved with better performance and deeper text understanding. Features enhanced response accuracy and more complex reasoning capabilities.',
             creatorTitle: 'Creator',
-            creatorDesc: 'Creator: Ahmed_XV\nCreator Age: 12',
-            usageTitle: 'How to use Jowa Model',
-            usageDesc: 'Jowa can be used in chat applications, smart search, text analysis, and developing AI-based assistant systems.',
-            mainLink: 'Click here to access the Jowa main page'
+            creatorDesc: 'Creator: Ahmed_XV\nFocus: AI development and natural language processing',
+            usageTitle: 'How to Use Jowa Model',
+            usageDesc: 'Jowa can be integrated into various applications including chat systems, smart search engines, text analysis tools, and AI-based assistant systems. It provides APIs for easy implementation and customization according to specific needs.',
+            mainLink: 'Click here to access the Jowa main page',
+            langText: 'العربية'
+        };
+
+        const arabicTexts = {
+            title: 'نموذج جووا',
+            subtitle: 'ذكاء اصطناعي متقدم لمعالجة اللغات الطبيعية',
+            whatTitle: 'ما هو نموذج جووا؟',
+            whatDesc: 'نموذج جووا هو نموذج ذكاء اصطناعي متقدم مصمم لتحليل ومعالجة البيانات بشكل فعال، ويوفر إمكانيات متقدمة في التعلم الآلي وفهم النصوص. يتميز بقدرته على معالجة اللغة العربية بدقة عالية.',
+            featuresTitle: 'مميزات نموذج جووا',
+            featuresList: [
+                'معالجة النصوص باللغة العربية بدقة عالية',
+                'التعلم المستمر من البيانات الجديدة وتفاعلات المستخدمين',
+                'تقديم إجابات سريعة ودقيقة على الاستفسارات المعقدة',
+                'تصميم مناسب للتكامل مع التطبيقات والمواقع المختلفة',
+                'دعم متعدد اللغات مع التركيز على خصوصيات اللغة العربية'
+            ],
+            versionsTitle: 'إصدارات نموذج جووا',
+            ver1: 'النسخة الأولى من نموذج جووا، مغلقة المصدر وبسيطة في الفهم، مصممة للمهام الأساسية والتجريبية. تشكل أساسًا للإصدارات الأكثر تقدمًا.',
+            ver2: 'النسخة الثانية، محسّنة بشكل كبير مع أداء أفضل وفهم أعمق للنصوص. تتميز بدقة محسنة في الردود وقدرات تفكير أكثر تعقيدًا.',
+            creatorTitle: 'الصانع',
+            creatorDesc: 'الصانع: أحمد_XV\nالتركيز: تطوير الذكاء الاصطناعي ومعالجة اللغات الطبيعية',
+            usageTitle: 'كيفية استخدام نموذج جووا',
+            usageDesc: 'يمكن دمج جووا في تطبيقات مختلفة بما في ذلك أنظمة الدردشة، محركات البحث الذكية، أدوات تحليل النصوص، وأنظمة المساعدة القائمة على الذكاء الاصطناعي. يوفر واجهات برمجة لتسهيل التنفيذ والتخصيص حسب الاحتياجات المحددة.',
+            mainLink: 'اضغط هنا للدخول إلى صفحة جووا الرئيسية',
+            langText: 'English'
         };
 
         langBtn.addEventListener('click', () => {
-            const texts = isArabic ? englishTexts : arabicTexts;
+            const texts = isEnglish ? arabicTexts : englishTexts;
 
             document.getElementById('title').innerText = texts.title;
+            document.getElementById('subtitle').innerText = texts.subtitle;
             document.getElementById('whatTitle').innerText = texts.whatTitle;
             document.getElementById('whatDesc').innerText = texts.whatDesc;
             document.getElementById('featuresTitle').innerText = texts.featuresTitle;
@@ -183,11 +399,13 @@
             document.getElementById('usageDesc').innerText = texts.usageDesc;
 
             document.getElementById('mainLink').innerText = texts.mainLink;
+            langText.innerText = texts.langText;
 
-            // تغيير اتجاه الصفحة عند التحويل للإنجليزية
-            document.documentElement.dir = isArabic ? 'ltr' : 'rtl';
+            // تغيير اتجاه الصفحة عند التحويل للعربية
+            document.documentElement.lang = isEnglish ? 'ar' : 'en';
+            document.documentElement.dir = isEnglish ? 'rtl' : 'ltr';
 
-            isArabic = !isArabic;
+            isEnglish = !isEnglish;
         });
     </script>
 </body>
