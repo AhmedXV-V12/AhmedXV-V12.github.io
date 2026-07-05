@@ -8,7 +8,7 @@
                 <img src="/logo.png" alt="IFelx Logo">
                 <span class="site-footer-brand-name">IFelx Web</span>
                 <p class="site-footer-desc">
-                    Official website of AXV — open-source AI tools, operating systems, and technical projects.
+                    Official website of AXV  — open-source AI tools, operating systems, and technical projects.
                 </p>
             </div>
 
