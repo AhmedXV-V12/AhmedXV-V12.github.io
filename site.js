@@ -241,6 +241,10 @@ if (tocSections.length >= 3) {
    version shown in the corner. Every update is one release and versions count up
    one step at a time: 1.0 ... 1.9, 2.0 ... 2.9, 3.0 ... (never 1.10). */
 const RELEASES = [
+    { v: "8.0", date: "2026-12-30", changes: [
+        "Jowa Football AI v3 page: the newest weights, at 156.2M training steps, as a separate download, with how to load them.",
+        "The apps and their 52.8M weights stay as they are.",
+    ] },
     { v: "7.9", date: "2026-11-30", changes: [
         "IFOS subsystem page: itelxOS 2.5. After the recovery screen's “Use backup”, the update now makes the computer the full itelxOS again in every way.",
         "itelxOS 2.4 and every earlier version stay downloadable.",

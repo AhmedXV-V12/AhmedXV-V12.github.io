@@ -81,7 +81,8 @@
                 <tr><td>Parameters</td><td>About 3.1M per brain (actor 1.62M + critic 1.50M)</td></tr>
                 <tr><td>Observation</td><td>24 tokens × 56 features per team</td></tr>
                 <tr><td>Actions</td><td>19 per player (move, press, mark, cover, tackle, shoot, …) + pass target</td></tr>
-                <tr><td>Default weights</td><td>Red &amp; blue brains at <strong>52,783,408</strong> training steps</td></tr>
+                <tr><td>Weights in the apps</td><td>Red &amp; blue brains at <strong>52,783,408</strong> training steps</td></tr>
+                <tr><td>Newest weights</td><td><strong>156,215,728</strong> training steps, <a href="#download">separate download</a></td></tr>
                 <tr><td>Device</td><td>Apps: CPU · Source code: CUDA (GPU) or CPU</td></tr>
                 <tr><td>Build</td><td>2.1.0</td></tr>
             </table>
@@ -91,7 +92,7 @@
         <!-- ── Download ─────────────────────────────────────── -->
         <section class="card" id="download">
             <h2>Download</h2>
-            <p>The Windows and Linux apps come as a <strong>ZIP</strong> with the default weights inside — the red and blue brains at 52.8M training steps — so the AI plays right away. The source code is the full project without weights.</p>
+            <p>The Windows and Linux apps come as a <strong>ZIP</strong> with the default weights inside — the red and blue brains at 52.8M training steps — so the AI plays right away. The source code is the full project without weights. Newer weights, at 156.2M steps, are a separate download.</p>
             <div class="jfa-downloads">
                 <a class="jfa-dl" href="https://axv-1.tailce0b52.ts.net/jowa-football-ai/jowa-football-ai-v3-windows-x86_64.zip">
                     <svg class="jfa-dl-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
@@ -114,8 +115,35 @@
                     <span class="jfa-dl-meta">Python · no weights</span>
                     <span class="jfa-dl-go">Download</span>
                 </a>
+                <a class="jfa-dl jfa-dl-wide" href="https://axv-1.tailce0b52.ts.net/jowa-football-ai/jowa-football-ai-v3-weights-step156215728.zip">
+                    <svg class="jfa-dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg>
+                    <span class="jfa-dl-kicker">ZIP · 70 MB · newest weights</span>
+                    <strong>Weights · 156.2M steps</strong>
+                    <span class="jfa-dl-meta">Red and blue brains · for the apps and the source code</span>
+                    <span class="jfa-dl-go">Download</span>
+                </a>
             </div>
             <p class="jfa-dl-note">The apps include PyTorch for the CPU, so no Python or GPU is needed; to train on an NVIDIA GPU, use the source code. <a href="https://axv-1.tailce0b52.ts.net/jowa-football-ai/SHA256SUMS.txt">SHA-256 checksums</a></p>
+        </section>
+
+        <!-- ── Newest weights ───────────────────────────────── -->
+        <section class="card">
+            <h2>Loading the Newest Weights</h2>
+            <div class="how-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                    <h4>Keep your old weights</h4>
+                    <p>In the app's folder, or next to <code>jowa-football-ai.py</code>, rename the <code>checkpoints</code> folder if there is one.</p>
+                </div>
+            </div>
+            <div class="how-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                    <h4>Extract the weights ZIP there</h4>
+                    <p>It creates a new <code>checkpoints</code> folder with the red and blue brains. Then run with <code>--play</code>.</p>
+                </div>
+            </div>
+            <p class="ifos-note">More steps did not make both brains stronger. In 40 matches each against the rule-based AI (win = 1, draw = 0.5), the red brain went from 0.23 points per match at 52.8M steps to 0.36 at 156.2M, and the blue brain went from 0.48 down to 0.15.</p>
         </section>
 
         <!-- ── How to run ───────────────────────────────────── -->
