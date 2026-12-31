@@ -26,6 +26,7 @@
                 <h2>Projects</h2>
                 <a href="/jowa-gpt/index.html">Jowa-mAi</a>
                 <a href="/jowa-football-ai/index.html">Jowa Football AI</a>
+                <a href="/ifelxos2.7/index.html">IFelxOS2.7</a>
                 <a href="/ifelx/index.html">IFelxOS</a>
                 <a href="/ifos-subsystem/index.html">IFOS subsystem</a>
                 <a href="${IFX.engineUrl}" target="_blank" rel="noopener">IFelx Engine</a>

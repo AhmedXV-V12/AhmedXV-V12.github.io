@@ -1437,6 +1437,9 @@ body.index-page { padding-top: var(--navbar-h); }
 .btn-primary:hover { background: var(--accent-hi); }
 .btn-primary:hover .go { transform: translateX(3px); }
 
+.btn-os27 { background: #fff; color: #090909; }
+.btn-os27:hover { background: #dfe3ea; }
+.btn-os27 svg { width: 24px; height: 20px; }
 .btn-ghost { color: var(--text); border: 1px solid var(--line-3); }
 .btn-ghost:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.4); }
 .btn-ghost svg { width: 14px; height: 14px; color: var(--text-3); }

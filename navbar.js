@@ -43,6 +43,7 @@ const LOGO = {
 };
 
 const PROJECTS = [
+    { name: "IFelxOS2.7",       desc: "An operating system with a desktop of its own", href: "/ifelxos2.7/index.html", icon: LOGO.os, keys: "ifelxos2.7 ifelxos 2.7 ifelxui os desktop linux debian new" },
     { name: "Jowa-mAi",         desc: "Compact open-source MiniGPT",           href: "/jowa-gpt/index.html",         icon: LOGO.jowa,  keys: "jowa gpt mai ai llm minigpt lstm pytorch chat" },
     { name: "Jowa Football AI", desc: "11v11 football played by two AI brains", href: "/jowa-football-ai/index.html", icon: LOGO.jowa,  keys: "football soccer game rl dqn mappo 11v11 v3 self-play reinforcement" },
     { name: "IFelxOS",          desc: "Debian-based Linux distribution",       href: "/ifelx/index.html",            icon: LOGO.os,    keys: "ifelxos os linux debian distro xv4 iso cinnamon" },
@@ -97,6 +98,7 @@ navbar.innerHTML = `
                         <a class="navbar-menu-all" href="/index.html#projects">All projects and their status${ICON.arrow}</a>
                     </div>
                 </div>
+                <a href="/ifelxos2.7/index.html"${here === "ifelxos2.7" ? ' aria-current="page"' : ""}>IFelxOS2.7</a>
                 <a href="${ENGINE_URL}" target="_blank" rel="noopener">IFelx Engine${ICON.external}</a>
                 <a href="${CHAT_URL}" target="_blank" rel="noopener">IFelxChat${ICON.external}</a>
             </div>

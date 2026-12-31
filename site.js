@@ -241,6 +241,10 @@ if (tocSections.length >= 3) {
    version shown in the corner. Every update is one release and versions count up
    one step at a time: 1.0 ... 1.9, 2.0 ... 2.9, 3.0 ... (never 1.10). */
 const RELEASES = [
+    { v: "8.1", date: "2026-12-31", changes: [
+        "IFelxOS2.7 has a page of its own, in English and Arabic, with real screens from the system. The download is not open yet.",
+        "A button on the home page, a link in the top bar, and entries in the project list, the search and the footer lead to it.",
+    ] },
     { v: "8.0", date: "2026-12-30", changes: [
         "Jowa Football AI v3 page: the newest weights, at 156.2M training steps, as a separate download, with how to load them.",
         "The apps and their 52.8M weights stay as they are.",
