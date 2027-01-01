@@ -67,6 +67,7 @@ html[lang="ar"] h3 { line-height: 1.55; }
 html[lang="ar"] .btn { letter-spacing: 0; font-weight: 700; }
 .btn:hover { filter: brightness(1.18); }
 .btn:active { transform: scale(.965); }
+.btn-alt { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); margin: 10px 8px 0; }
 .btn-big { min-height: 58px; padding-inline: 34px; font-size: 1.15rem; }
 .seg { position: relative; display: inline-flex; padding: 4px; border-radius: 38px; background: #141414; box-shadow: inset 0 0 0 1px var(--line); }
 .seg button { position: relative; min-height: 40px; min-width: 88px; padding: 4px 18px; border: 0; border-radius: 38px; background: none; cursor: pointer; font-weight: 600; font-size: .95rem; line-height: 1.5; color: var(--dim); transition: color .12s linear; }
