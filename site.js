@@ -241,6 +241,9 @@ if (tocSections.length >= 3) {
    version shown in the corner. Every update is one release and versions count up
    one step at a time: 1.0 ... 1.9, 2.0 ... 2.9, 3.0 ... (never 1.10). */
 const RELEASES = [
+    { v: "8.2", date: "2027-01-01", changes: [
+        "IFelxOS2.7 can be downloaded: the button on its page opens the ISO (1.54 GB), with its SHA-256 below it.",
+    ] },
     { v: "8.1", date: "2026-12-31", changes: [
         "IFelxOS2.7 has a page of its own, in English and Arabic, with real screens from the system. The download is not open yet.",
         "A button on the home page, a link in the top bar, and entries in the project list, the search and the footer lead to it.",

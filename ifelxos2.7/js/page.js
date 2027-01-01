@@ -392,8 +392,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && dock.class
 dock.addEventListener("focusout", e => { if (e.relatedTarget && !dock.contains(e.relatedTarget)) openDock(false); });
 $$(".tiles a").forEach(a => a.addEventListener("click", () => openDock(false)));
 
-/* the download, and the checksum */
-const dl = $("#download"); if (!dl.getAttribute("href")) { dl.hidden = true; $("#wait").hidden = false; }
+/* the checksum */
 $("#copy").addEventListener("click", async () => {
     const v = $("#sum").textContent; let ok = true;
     try { await navigator.clipboard.writeText(v); }
